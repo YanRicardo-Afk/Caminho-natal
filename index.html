@@ -20,6 +20,13 @@
 body{
   min-height:100vh;min-height:100dvh;background:var(--fundo);color:var(--texto);
   font-family:var(--ui);display:flex;flex-direction:column;overflow-x:hidden;
+  /* poeirinha de giz + gradiente azul-noite */
+  background:
+    radial-gradient(1px 1px at 23px 31px,#f4efe655 99%,transparent) 0 0/137px 149px,
+    radial-gradient(1.5px 1.5px at 71px 97px,#f4efe633 99%,transparent) 0 0/191px 173px,
+    radial-gradient(1px 1px at 47px 13px,#895fff77 99%,transparent) 0 0/113px 127px,
+    radial-gradient(.8px .8px at 5px 7px,#f4efe61f 99%,transparent) 0 0/29px 31px,
+    radial-gradient(ellipse at 50% 45%,#241f38 0%,#1e1b2e 35%,#100f18 100%) var(--fundo);
   -webkit-tap-highlight-color:transparent;
 }
 button{font-family:var(--ui);color:inherit;cursor:pointer}
@@ -27,26 +34,31 @@ button:focus-visible{outline:3px dashed var(--texto);outline-offset:3px}
 
 /* ===== Topo ===== */
 header{width:100%;max-width:980px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px 8px;text-align:center}
-h1{font-family:var(--mao);font-size:clamp(2.4rem,9vw,3.4rem);line-height:1;text-shadow:2px 2px 0 var(--carmesim),-2px -1px 0 var(--indigo)}
-.progresso{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:.85rem;font-weight:600}
-.trilho{flex:1;height:10px;border:2px solid var(--indigo);border-radius:20px 14px 18px 12px;overflow:hidden}
-.barra{height:100%;width:0;transition:width .8s ease;
-  background:repeating-linear-gradient(115deg,var(--violeta) 0 5px,var(--carmesim) 5px 8px)}
+h1{font-family:var(--mao);font-size:clamp(2.4rem,9vw,3.4rem);line-height:1;color:var(--texto);text-shadow:0 3px 14px #c71555aa}
+.progresso{display:flex;align-items:center;gap:14px;max-width:440px;margin:10px auto 0;padding:9px 20px 9px 16px;
+  font-size:.82rem;font-weight:600;white-space:nowrap;border-radius:999px;border:1px solid #f4efe61f;
+  background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.trilho{flex:1;position:relative;height:9px;border-radius:999px;background:#0006}
+.barra{height:100%;width:0;border-radius:999px;transition:width .8s ease;background:linear-gradient(90deg,var(--violeta),var(--carmesim))}
+.marco{position:absolute;top:50%;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);
+  background:#2b2740;border:2px solid #f4efe666;transition:.4s .4s}
+.marco.aceso{background:#ffd86b;border-color:#f4efe6;box-shadow:0 0 9px 2px #ffd86b99}
 
 /* ===== Mapa ===== */
 main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:6px 0}
 /* No celular o mapa fica maior que a tela e dá pra arrastar; ele segue o casal */
-.janela{width:100%;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none}
+.janela{width:calc(100% - 20px);border:2px solid rgba(244,239,230,.15);border-radius:20px;
+  box-shadow:0 12px 34px #0008;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none}
 .janela::-webkit-scrollbar{display:none}
 .mapa{
   position:relative;aspect-ratio:4/3;margin:0 auto;container-type:inline-size;
-  width:max(100%, min(190vw, calc((100vh - 270px) * 4 / 3)));
-  width:max(100%, min(190vw, calc((100dvh - 270px) * 4 / 3)));
+  width:max(100%, min(205vw, calc((100vh - 230px) * 4 / 3)));
+  width:max(100%, min(205vw, calc((100dvh - 230px) * 4 / 3)));
 }
 .janela.inteiro .mapa{width:100%}
 @media (min-width:700px){
-  .janela{max-width:980px}
-  .mapa{width:min(100%, calc((100vh - 200px) * 4 / 3));min-width:600px}
+  .janela{width:fit-content;max-width:min(980px, calc(100% - 20px))}
+  .mapa{width:min(960px, calc(100vw - 24px), calc((100vh - 220px) * 4 / 3));min-width:580px}
   .so-celular{display:none}
 }
 .fundo-mapa{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -85,9 +97,11 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;align-item
 
 /* ===== Botões ===== */
 .acoes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:0 12px}
-.discreto{background:none;border:2px dashed var(--indigo);border-radius:18px 12px 16px 14px;padding:9px 14px;font-size:.82rem}
-footer{text-align:center;padding:6px 6px calc(10px + env(safe-area-inset-bottom))}
-#resetar{background:none;border:0;opacity:.45;font-size:.72rem;text-decoration:underline;padding:8px}
+.discreto{display:inline-flex;align-items:center;gap:8px;background:#895fff29;border:1px solid var(--violeta);
+  border-radius:999px;padding:10px 18px;font-size:.84rem;font-weight:600;color:#fff}
+.discreto svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+footer{text-align:center;padding:4px 8px calc(10px + env(safe-area-inset-bottom))}
+#resetar{background:#ffffff0a;border:1px solid #f4efe633;border-radius:999px;opacity:.75;font-size:.74rem;padding:7px 16px}
 
 /* ===== Toast ===== */
 .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);width:min(92vw,400px);
@@ -117,6 +131,8 @@ footer{text-align:center;padding:6px 6px calc(10px + env(safe-area-inset-bottom)
   background:var(--carmesim);border-radius:20px 14px 22px 12px;font-weight:700;font-size:1rem;margin-bottom:4px;
 }
 .principal:active{transform:scale(.97)}
+.secundario{margin-top:10px;width:100%;padding:12px;background:none;border:2px solid var(--indigo);color:#2b2233;
+  border-radius:14px 22px 12px 20px;font-weight:600;font-size:.92rem}
 .fechar{position:absolute;top:14px;right:18px;border:0;background:none;color:#2b2233;font-size:1.6rem;line-height:1}
 
 /* ===== Tela final ===== */
@@ -132,6 +148,7 @@ footer{text-align:center;padding:6px 6px calc(10px + env(safe-area-inset-bottom)
 .cartao .gatinhas{width:min(52vw,210px);height:auto;margin-top:8px}
 .cartao .gatinhas.polaroid{width:min(64vw,250px);aspect-ratio:4/5;object-fit:cover;background:#f4efe6;
   padding:9px 9px 30px;border-radius:6px;transform:rotate(-2.5deg);box-shadow:0 10px 30px #0009;margin-top:16px}
+@media (min-width:700px){ .discreto.so-celular{display:none} }
 #ceu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26}
 @media (max-height:850px) and (min-width:600px){ .cartao .estrela{width:90px} .cartao h2{font-size:3.2rem} .cartao h3{font-size:2rem} .cartao p{font-size:1.35rem;margin-top:8px} .cartao .gatinhas{width:140px} .cartao .gatinhas.polaroid{width:165px} }
 
@@ -145,7 +162,7 @@ footer{text-align:center;padding:6px 6px calc(10px + env(safe-area-inset-bottom)
   <h1>Caminho do Natal</h1>
   <div class="progresso">
     <span id="contador" aria-live="polite">Parada 1 de 6</span>
-    <div class="trilho"><div class="barra" id="barra"></div></div>
+    <div class="trilho" id="trilho"><div class="barra" id="barra"></div></div>
   </div>
 </header>
 
@@ -157,7 +174,7 @@ footer{text-align:center;padding:6px 6px calc(10px + env(safe-area-inset-bottom)
     </div>
   </div>
   <div class="acoes">
-    <button class="discreto so-celular" id="zoom">Ver mapa inteiro</button>
+    <button class="discreto so-celular" id="zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span id="zoom-texto">Ver mapa inteiro</span></button>
   </div>
 </main>
 
@@ -167,6 +184,16 @@ footer{text-align:center;padding:6px 6px calc(10px + env(safe-area-inset-bottom)
 
 <div class="veu" id="veu" hidden>
   <div class="bilhete" id="bilhete" role="dialog" aria-modal="true" aria-labelledby="titulo"></div>
+</div>
+
+<div class="veu" id="veu-reset" hidden>
+  <div class="bilhete" role="alertdialog" aria-modal="true" aria-labelledby="reset-titulo" aria-describedby="reset-texto">
+    <img class="icone" src="img/pino-casal.png" alt="" onerror="this.remove()">
+    <h2 id="reset-titulo">Começar de novo?</h2>
+    <p class="dica" id="reset-texto">O mapa volta para a Parada 1 e todo o caminho fica trancado outra vez.</p>
+    <button class="principal" id="reset-sim">Sim, zerar o mapa</button>
+    <button class="secundario" id="reset-nao">Não, continuar de onde parei</button>
+  </div>
 </div>
 
 <section id="final" hidden>
@@ -256,6 +283,13 @@ const estrela = criar("button","chegada",CHEGADA);
 estrela.appendChild(imagem("img/chegada-estrela.png","Chegada","★"));
 estrela.onclick = () => { if(feitas===STOPS.length && !andando) mostrarFinal(); };
 
+/* ===== 6 bolinhas da barra de progresso ===== */
+const marcos = STOPS.map((_,i) => {
+  const m = document.createElement("span"); m.className="marco";
+  m.style.left = ((i+1)/STOPS.length*100)+"%";
+  $("trilho").appendChild(m); return m;
+});
+
 /* ===== Atualiza a tela conforme o progresso ===== */
 function desenhar(){
   botoes.forEach((b,i) => {
@@ -270,12 +304,14 @@ function desenhar(){
   const fim = feitas===STOPS.length;
   estrela.classList.toggle("liberada", fim && !andando);
   $("contador").textContent = fim ? "Chegamos! ★" : `Parada ${feitas+1} de ${STOPS.length}`;
+  marcos.forEach((m,i) => m.classList.toggle("aceso", i<feitas));
   $("barra").style.width = (feitas/STOPS.length*100)+"%";
 }
 
 /* ===== Pino ===== */
 const destino = () => feitas<STOPS.length ? STOPS[feitas] : CHEGADA;
-function porPino(left,top){ pino.style.left=left+"%"; pino.style.top=(top-6.5)+"%"; }
+function porPino(left,top){ const alto = top<30;
+  pino.style.left=(left-(alto?7.5:2.5))+"%"; pino.style.top=(top-(alto?1:8.5))+"%"; }
 function seguir(left){
   janela.scrollTo({ left: mapa.offsetWidth*left/100 - janela.clientWidth/2, behavior: reduzido?"auto":"smooth" });
 }
@@ -344,11 +380,21 @@ function avisar(msg){
 }
 $("zoom").onclick = () => {
   const inteiro = janela.classList.toggle("inteiro");
-  $("zoom").textContent = inteiro ? "Aproximar mapa" : "Ver mapa inteiro";
+  $("zoom-texto").textContent = inteiro ? "Aproximar mapa" : "Ver mapa inteiro";
   if(!inteiro) seguir(destino().left);
 };
+const veuReset = $("veu-reset");
+function fecharReset(){ veuReset.hidden = true; }
 $("resetar").onclick = () => {
-  if(andando || !confirm("Zerar o mapa e começar de novo?")) return;
+  if(andando) return;
+  veuReset.hidden = false;
+  $("reset-nao").focus({preventScroll:true});
+};
+$("reset-nao").onclick = fecharReset;
+veuReset.onclick = e => { if(e.target===veuReset) fecharReset(); };
+addEventListener("keydown", e => { if(e.key==="Escape") fecharReset(); });
+$("reset-sim").onclick = () => {
+  fecharReset();
   feitas=0; salvar(); esconderFinal(); fechar(); desenhar();
   porPino(STOPS[0].left, STOPS[0].top); seguir(STOPS[0].left);
 };
