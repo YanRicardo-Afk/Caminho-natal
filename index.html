@@ -130,8 +130,10 @@ footer{text-align:center;padding:6px 6px calc(10px + env(safe-area-inset-bottom)
 .cartao h3{font-family:var(--mao);font-size:clamp(2rem,8vw,2.6rem);color:#ffd86b;line-height:1}
 .cartao p{font-family:var(--mao);font-size:1.6rem;line-height:1.2;margin-top:14px}
 .cartao .gatinhas{width:min(52vw,210px);height:auto;margin-top:8px}
+.cartao .gatinhas.polaroid{width:min(64vw,250px);aspect-ratio:4/5;object-fit:cover;background:#f4efe6;
+  padding:9px 9px 30px;border-radius:6px;transform:rotate(-2.5deg);box-shadow:0 10px 30px #0009;margin-top:16px}
 #ceu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:26}
-@media (max-height:850px) and (min-width:600px){ .cartao .estrela{width:90px} .cartao h2{font-size:3.2rem} .cartao h3{font-size:2rem} .cartao p{font-size:1.35rem;margin-top:8px} .cartao .gatinhas{width:140px} }
+@media (max-height:850px) and (min-width:600px){ .cartao .estrela{width:90px} .cartao h2{font-size:3.2rem} .cartao h3{font-size:2rem} .cartao p{font-size:1.35rem;margin-top:8px} .cartao .gatinhas{width:140px} .cartao .gatinhas.polaroid{width:165px} }
 
 @media (prefers-reduced-motion:reduce){ .parada.atual,.bilhete,.pino.andando img{animation:none}
   .parada.atual{box-shadow:0 0 0 4px var(--violeta),0 0 20px 6px var(--carmesim)} }
@@ -156,7 +158,6 @@ footer{text-align:center;padding:6px 6px calc(10px + env(safe-area-inset-bottom)
   </div>
   <div class="acoes">
     <button class="discreto so-celular" id="zoom">Ver mapa inteiro</button>
-    <button class="discreto" id="troca">Modo Troca (sua vez)</button>
   </div>
 </main>
 
@@ -174,7 +175,8 @@ footer{text-align:center;padding:6px 6px calc(10px + env(safe-area-inset-bottom)
     <h2>Feliz Natal</h2>
     <h3>e um Feliz Ano Novo! 🎆</h3>
     <p>Você chegou ao fim do mapa, mas o melhor presente desse caminho é ter você andando comigo.<br>Que venha 2027, com a gente de mãos dadas. ❤️</p>
-    <img class="gatinhas" src="img/gatinhas.png" alt="Duas gatinhas de cachecol" onerror="this.remove()">
+    <!-- Coloque a foto de vocês em img/foto-nos.jpg (ou .png). Sem ela, aparecem as gatinhas. -->
+    <img class="gatinhas" id="foto" alt="Foto final">
     <div class="acoes" style="margin-top:14px">
       <button class="discreto" id="mais-fogos">Mais fogos!</button>
       <button class="discreto" id="voltar">Ver o mapa</button>
@@ -204,7 +206,7 @@ const STOPS = [
     dica:"Pra você usar pra sair comigo 😌 — sem pressa de voltar pra casa." },
   { left:70.9, top:52.5, via:[[76.9,25.3],[81.8,30.7],[83.4,39.2],[80.9,45.8],[76.4,50]],
     titulo:"Pista da galáxia", icone:"img/parada-5-grogu.png",
-    dica:"Esse ano assistimos muita coisa e teve um momento que ficou na cabeça; o ícone aqui é só um piscar de olhos com bolachinha azul e navezinha.",
+    dica:"Esse ano assistimos muitos filmes, teve um que gostei muito!!",
     extra:"Este pacote vem junto com o #6!",
     aviso:"Psiu: o pacote 5 e o 6 estão juntos! Pode deixar por perto." },
   { left:71.2, top:80.9, via:[[64.2,56],[57,60.3],[51.5,66.9],[51.8,74.1],[56.5,79],[64.2,81.7]],
@@ -334,13 +336,12 @@ async function concluir(){
 veu.onclick = e => { if(e.target===veu) fechar(); };
 addEventListener("keydown", e => { if(e.key==="Escape") fechar(); });
 
-/* ===== Botões extras ===== */
+/* ===== Aviso rápido e botões ===== */
 let relogio;
 function avisar(msg){
   const t=$("toast"); t.textContent=msg; t.classList.add("visivel");
   clearTimeout(relogio); relogio=setTimeout(()=>t.classList.remove("visivel"),3800);
 }
-$("troca").onclick = () => avisar("Pausa na trilha! 🎁 Agora é a sua vez: intercale com um presente dela antes de seguir.");
 $("zoom").onclick = () => {
   const inteiro = janela.classList.toggle("inteiro");
   $("zoom").textContent = inteiro ? "Aproximar mapa" : "Ver mapa inteiro";
@@ -435,6 +436,16 @@ if(location.search.includes("ajustar")){
     avisar(`left:${((e.clientX-r.left)/r.width*100).toFixed(1)}, top:${((e.clientY-r.top)/r.height*100).toFixed(1)}`);
   });
 }
+
+/* ===== Foto final: tenta a foto de vocês; se não achar, usa as gatinhas ===== */
+const FOTOS = ["img/foto-nos.jpg","img/foto-nos.jpeg","img/foto-nos.png","img/gatinhas.png"];
+(function tentarFoto(i){
+  const foto = $("foto");
+  if(i>=FOTOS.length){ foto.remove(); return; }
+  foto.onerror = () => tentarFoto(i+1);
+  foto.onload = () => foto.classList.toggle("polaroid", FOTOS[i].includes("foto-nos"));
+  foto.src = FOTOS[i];
+})(0);
 
 /* ===== Início ===== */
 desenhar();
